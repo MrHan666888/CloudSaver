@@ -1,16 +1,17 @@
 # 构建前端项目
-# 前端构建用 Node 20：vite-plugin-pwa 依赖链里的 serialize-javascript@7 需要全局 crypto（Node 19+ 才有）
-FROM node:20-alpine as frontend-build
+# 三个阶段统一用 Node 22（LTS）：新解析的依赖链（serialize-javascript@7 / undici@7）需要 Node >= 20.18
+# 的全局 crypto 与 File，Node 18 构建或运行都会报错
+FROM node:22-alpine as frontend-build
 WORKDIR /app
 COPY frontend/package*.json ./
-# 固定 pnpm 10（pnpm 11 需要 Node >=22，而本镜像基于 node:18）
+# 固定 pnpm 10（pnpm 11 的构建脚本校验在无锁文件场景下更严格）
 RUN npm install -g pnpm@10
 RUN pnpm install
 COPY frontend/ ./
 RUN npm run build
 
 # 构建后端项目
-FROM node:18-alpine as backend-build
+FROM node:22-alpine as backend-build
 WORKDIR /app
 COPY backend/package*.json ./
 RUN npm install -g pnpm@10
@@ -20,7 +21,7 @@ RUN rm -f database.sqlite
 RUN npm run build
 
 # 生产环境镜像
-FROM node:18-alpine
+FROM node:22-alpine
 
 # 安装 Nginx
 RUN apk add --no-cache nginx
