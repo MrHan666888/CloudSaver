@@ -1,5 +1,6 @@
 # 构建前端项目
-FROM node:18-alpine as frontend-build
+# 前端构建用 Node 20：vite-plugin-pwa 依赖链里的 serialize-javascript@7 需要全局 crypto（Node 19+ 才有）
+FROM node:20-alpine as frontend-build
 WORKDIR /app
 COPY frontend/package*.json ./
 # 固定 pnpm 10（pnpm 11 需要 Node >=22，而本镜像基于 node:18）
