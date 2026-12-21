@@ -1,7 +1,7 @@
 <template>
   <div class="home">
-    <!-- 顶部搜索栏 -->
-    <header class="home__header">
+    <!-- 顶部搜索栏（资源库页使用页面内搜索） -->
+    <header v-if="route.name !== 'library'" class="home__header">
       <div class="header__wrapper">
         <van-search
           v-model="searchForm.keyword"
@@ -30,6 +30,7 @@
 
     <!-- 底部导航栏 -->
     <van-tabbar class="home__tabbar" route>
+      <van-tabbar-item to="/library" icon="apps-o">资源库</van-tabbar-item>
       <van-tabbar-item to="/resource" icon="search">搜索</van-tabbar-item>
       <van-tabbar-item to="/douban" icon="video">热门</van-tabbar-item>
       <van-tabbar-item to="/setting" icon="setting-o">设置</van-tabbar-item>

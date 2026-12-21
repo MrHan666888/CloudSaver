@@ -4,8 +4,13 @@ const routes: RouteRecordRaw[] = [
     path: "/",
     name: "home",
     component: () => import("@/views/mobile/Home.vue"),
-    redirect: "/resource",
+    redirect: "/library",
     children: [
+      {
+        path: "/library",
+        name: "library",
+        component: () => import("@/views/mobile/ResourceLibrary.vue"),
+      },
       {
         path: "/resource",
         name: "resource",

@@ -8,7 +8,7 @@
       <!-- 头部 Logo -->
       <header class="login__header">
         <img :src="logo" alt="Cloud Saver Logo" class="login__logo" width="60" height="60" />
-        <h1 class="login__title">Cloud Saver</h1>
+        <h1 class="login__title">JynTau-资源屋</h1>
       </header>
 
       <!-- 添加 Tab 切换 -->

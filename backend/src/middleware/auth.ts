@@ -16,7 +16,13 @@ export const authMiddleware = async (
   res: Response,
   next: NextFunction
 ): Promise<void | Response> => {
-  if (req.path === "/user/login" || req.path === "/user/register" || req.path === "/tele-images/") {
+  if (
+    req.path === "/user/login" ||
+    req.path === "/user/register" ||
+    req.path === "/tele-images/" ||
+    // OpenList 同步接口使用独立的 X-Sync-Token 鉴权（在路由内校验）
+    req.path === "/resources/upsert"
+  ) {
     return next();
   }
 

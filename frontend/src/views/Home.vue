@@ -9,8 +9,12 @@
 
       <!-- 主内容区 -->
       <el-container class="pc-home__main">
-        <!-- 顶部搜索栏 -->
-        <el-header class="pc-home__header" :class="{ 'is-scrolled': !store.scrollTop }">
+        <!-- 顶部搜索栏（资源库页使用页面内搜索） -->
+        <el-header
+          v-if="route.name !== 'library'"
+          class="pc-home__header"
+          :class="{ 'is-scrolled': !store.scrollTop }"
+        >
           <search-bar />
         </el-header>
 
@@ -37,6 +41,7 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted } from "vue";
+import { useRoute } from "vue-router";
 import { useResourceStore } from "@/stores/resource";
 import { useStore } from "@/stores/index";
 import { useUserSettingStore } from "@/stores/userSetting";
@@ -47,6 +52,7 @@ import AsideMenu from "@/components/AsideMenu.vue";
 import SearchBar from "@/components/SearchBar.vue";
 
 // 状态管理
+const route = useRoute();
 const resourcStore = useResourceStore();
 const store = useStore();
 const settingStore = useUserSettingStore();

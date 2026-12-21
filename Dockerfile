@@ -2,7 +2,8 @@
 FROM node:18-alpine as frontend-build
 WORKDIR /app
 COPY frontend/package*.json ./
-RUN npm install -g pnpm
+# 固定 pnpm 10（pnpm 11 需要 Node >=22，而本镜像基于 node:18）
+RUN npm install -g pnpm@10
 RUN pnpm install
 COPY frontend/ ./
 RUN npm run build
@@ -11,7 +12,7 @@ RUN npm run build
 FROM node:18-alpine as backend-build
 WORKDIR /app
 COPY backend/package*.json ./
-RUN npm install -g pnpm
+RUN npm install -g pnpm@10
 RUN pnpm install
 COPY backend/ ./
 RUN rm -f database.sqlite

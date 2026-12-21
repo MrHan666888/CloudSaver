@@ -9,6 +9,7 @@ import { ImageController } from "../controllers/teleImages";
 import { SettingController } from "../controllers/setting";
 import { UserController } from "../controllers/user";
 import { SponsorsController } from "../controllers/sponsors";
+import resourcesRouter from "./resources";
 
 const router = Router();
 
@@ -35,6 +36,9 @@ router.post("/setting/save", (req, res) => settingController.save(req, res));
 
 // 资源搜索
 router.get("/search", (req, res) => resourceController.search(req, res));
+
+// JynTau-资源屋：个人资源库（网盘资源 + 个人文档统一收录）
+router.use("/resources", resourcesRouter);
 
 // 获取赞助者列表
 router.get("/sponsors", (req, res) => sponsorsController.get(req, res));

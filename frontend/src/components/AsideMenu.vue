@@ -3,7 +3,7 @@
     <!-- Logo 区域 -->
     <div class="pc-aside__logo">
       <img :src="logo" alt="Cloud Saver Logo" class="logo__image" />
-      <h1 class="logo__title">Cloud Saver</h1>
+      <h1 class="logo__title">JynTau-资源屋</h1>
     </div>
 
     <!-- 菜单区域 -->
@@ -69,7 +69,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
-import { Search, Film, Setting, Link } from "@element-plus/icons-vue";
+import { Search, Film, Setting, Link, Collection } from "@element-plus/icons-vue";
 import logo from "@/assets/images/logo.png";
 import { PROJECT_GITHUB } from "@/constants/project";
 import pkg from "../../package.json";
@@ -78,7 +78,7 @@ import pkg from "../../package.json";
 interface MenuItem {
   index: string;
   title: string;
-  icon?: typeof Search | typeof Film | typeof Setting | typeof Link;
+  icon?: typeof Search | typeof Film | typeof Setting | typeof Link | typeof Collection;
   router?: string;
   children?: MenuItem[];
   disabled?: boolean;
@@ -91,8 +91,14 @@ const route = useRoute();
 // 菜单配置
 const menuList: MenuItem[] = [
   {
+    index: "0",
+    title: "资源库",
+    icon: Collection,
+    router: "/library",
+  },
+  {
     index: "1",
-    title: "资源搜索",
+    title: "网盘搜索",
     icon: Search,
     router: "/resource",
   },

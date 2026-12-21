@@ -20,9 +20,9 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,png,svg}"],
       },
       manifest: {
-        name: "CloudSaver",
-        short_name: "CloudSaver",
-        description: "网盘资源搜索工具",
+        name: "JynTau-资源屋",
+        short_name: "资源屋",
+        description: "个人网盘资源与文档统一收录",
         theme_color: "#ffffff",
         background_color: "#ffffff",
         display: "standalone",
