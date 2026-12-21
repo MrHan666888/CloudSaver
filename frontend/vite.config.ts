@@ -18,6 +18,8 @@ export default defineConfig({
       injectRegister: "auto",
       workbox: {
         globPatterns: ["**/*.{js,css,html,png,svg}"],
+        // 发版后清掉旧版本预缓存，避免 PWA 持有失效哈希资源
+        cleanupOutdatedCaches: true,
       },
       manifest: {
         name: "JynTau-资源屋",
